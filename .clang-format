@@ -1,0 +1,70 @@
+---
+Language:        C
+BasedOnStyle:    LLVM
+
+# Braces: Allman. Opening brace of every function, struct, enum, and
+# control statement on its own line; else/catch/while on their own lines.
+BreakBeforeBraces: Allman
+
+# Layout.
+IndentWidth:       4
+TabWidth:          4
+UseTab:            Never
+ContinuationIndentWidth: 4
+ColumnLimit:       100
+AlignAfterOpenBracket: Align
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+AlignOperands:     Align
+ReflowComments:    false
+
+# Single-statement guards may stay on one line; bodies with multiple
+# statements always get braces.
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortLambdasOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
+
+# Spacing.
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: false
+SpaceInEmptyBlock: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesInCStyleCastParentheses: false
+SpacesBeforeTrailingComments: 1
+BitFieldColonSpacing: Both
+
+# Pointer/qualifier asterisk binds to the name: `char *p`, not `char* p`.
+PointerAlignment: Right
+DerivePointerAlignment: false
+
+# Includes: the matching header (same basename as the .c) goes first, then
+# other project headers, then system headers, then third-party headers
+# (curl). Each group is alphabetized; groups are separated by a blank line.
+# We use `#pragma once`, so no include guards to worry about.
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex:           '^"[A-Za-z0-9_]+\.h"$'
+    Priority:        1
+  - Regex:           '^<curl/.*>$'
+    Priority:        3
+  - Regex:           '^<.*\.h>$'
+    Priority:        2
+
+# Don't pack wrapped arguments/parameters two-per-line; one per line when
+# they don't fit, aligned under the opening paren.
+BinPackArguments: false
+BinPackParameters: false
+
+# Misc.
+IndentCaseLabels:  true
+IndentGotoLabels:  false
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 2
+ConstructorInitializerIndentWidth: 4
+...

@@ -1,0 +1,28 @@
+# Build outputs
+/aye
+/sandbox_selftest
+*.o
+*.a
+*.so
+
+# Core dumps
+core
+core.*
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.fleet/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deps / tooling (local only, not tracked)
+node_modules/
+.opencode/
+package.json
+package-lock.json

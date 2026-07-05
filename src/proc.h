@@ -1,19 +1,24 @@
 #pragma once
 
 /*
- * Run a program directly (no shell) sharing aye's terminal, so interactive
- * children like sudo can read a password and Ctrl-C behaves sanely.
+ * Run a program sharing aye's terminal, so interactive children like sudo
+ * can read a password and Ctrl-C behaves sanely.
  *
- * exec_argv : NULL-terminated argv, argv[0] is looked up on PATH.
- * exec_sh   : run `sh -c cmd` (for pipelines that genuinely need a shell).
+ *   exec_argv : NULL-terminated argv, argv[0] looked up on PATH.
+ *   exec_sh   : run `sh -c cmd`.
  *
- * Return value:
- *    >= 0  child's exit status (0 = success)
- *    -1    could not spawn
- *   130    child was interrupted (Ctrl-C) -> caller should abort the whole run
+ * Returns: >= 0 child's exit status (0 = success), -1 spawn failure, 130 =
+ * interrupted (Ctrl-C) -> caller should abort the whole run.
  */
 int exec_argv(char *const argv[]);
 int exec_sh(const char *cmd);
 
-/* True once the user has pressed Ctrl-C. Long loops should check this and stop. */
+/* True after Ctrl-C; long loops should check and stop. */
 int proc_interrupted(void);
+
+/*
+ * Output helpers for a consistent prompt style. ay_msg prints ":: <fmt>\n",
+ * coloring ":: " bold blue on a tty (unless NO_COLOR is set).
+ */
+int want_color(void);
+void ay_msg(const char *fmt, ...);
